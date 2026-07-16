@@ -420,7 +420,7 @@
 
   <div class="share-panel" id="sharePanel">
     <h4>Share with students</h4>
-    <p>Send any of these links (plus the class password) for self-paced study. For the live, name-tracked quiz with the projector board and QR code, use the <b>Live Quiz</b> tab instead.</p>
+    <p>Send either of these links (plus the class password) for self-paced study of The Evidence and the Concept Stations. For the live, name-tracked quiz with the projector board and QR code, use the <b>Live Quiz</b> tab instead.</p>
     <div id="shareRows"></div>
     <div class="share-note">Links point to this file's current location. Host the file online (for example, GitHub Pages) so links and QR codes work on student phones.</div>
   </div>
@@ -806,11 +806,8 @@ function toggleShare(){
 function baseUrl(){ return location.href.split("#")[0]; }
 function buildShareRows(){
   var rows = [
-    {nm:"Full student session", hash:"student"},
-    {nm:"Warm-Up only", hash:"student-warmup"},
-    {nm:"Concept Stations only", hash:"student-concepts"},
-    {nm:"Lens Lab only", hash:"student-quiz"},
-    {nm:"Method Match only", hash:"student-match"}
+    {nm:"The Evidence only", hash:"student-evidence"},
+    {nm:"Concept Stations only", hash:"student-concepts"}
   ];
   var el = document.getElementById("shareRows");
   el.innerHTML = "";
