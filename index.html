@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dr. Samuel Nnorom">
+<title>Appraising the Evidence Live Class Session | Dr. Samuel Nnorom</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    color-scheme: light;
+    --page:#E8E8E6;
+    --paper:#FCFCFB;
+    --card:#FFFFFF;
+    --ink:#131313;
+    --ink-soft:#484848;
+    --pencil:#7B7B78;
+    --line:#D4D4D1;
+    --mid:#565656;
+    --light:#ABABA8;
+    --wash:#F2F2F0;
+    --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--serif);
+    background:linear-gradient(180deg,#F0F0EE 0%,var(--page) 30%);
+    color:var(--ink);
+    min-height:100vh;
+    padding:34px 16px 44px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .desk{max-width:880px;margin:0 auto;}
+
+  /* ---------- gates ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:50;
+    background:linear-gradient(180deg,#F0F0EE 0%,var(--page) 40%);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .gate-card{
+    background:var(--paper);border:1px solid rgba(0,0,0,0.14);border-radius:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.18);
+    max-width:430px;width:100%;padding:44px 40px 38px;text-align:center;
+  }
+  .gate-rule{width:52px;height:2px;background:var(--ink);margin:0 auto 22px;}
+  .gate-card .label{font-family:var(--sans);font-size:10.5px;letter-spacing:0.32em;text-transform:uppercase;color:var(--pencil);margin-bottom:10px;}
+  .gate-card h1{font-size:29px;font-weight:normal;margin:0 0 4px;letter-spacing:0.02em;}
+  .gate-card .by{font-style:italic;font-size:14.5px;color:var(--ink-soft);margin-bottom:26px;}
+  .gate-card input{
+    width:100%;font-family:var(--sans);font-size:15px;letter-spacing:0.14em;text-align:center;
+    padding:12px 14px;border:1px solid rgba(0,0,0,0.3);border-radius:6px;background:var(--card);color:var(--ink);
+    outline:none;
+  }
+  .gate-card input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,0.08);}
+  .gate-btn{
+    margin-top:14px;width:100%;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0.18em;
+    text-transform:uppercase;background:var(--ink);color:var(--paper);border:none;border-radius:6px;
+    padding:13px;cursor:pointer;transition:background .15s ease;
+  }
+  .gate-btn:hover{background:var(--mid);}
+  .gate-err{font-family:var(--sans);font-size:12.5px;color:var(--ink);margin-top:12px;display:none;}
+  .gate-foot{font-family:var(--sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--light);margin-top:26px;}
+
+  /* ---------- masthead ---------- */
+  .app{display:none;}
+  .letterhead{
+    text-align:center;margin-bottom:18px;padding-bottom:22px;
+    border-bottom:1px solid var(--ink);position:relative;
+  }
+  .letterhead:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);opacity:0.35;}
+  h1.title{font-size:40px;margin:4px 0 6px;letter-spacing:0.015em;font-weight:normal;}
+  .byline{font-size:16px;font-style:italic;color:var(--ink-soft);margin:0 0 10px;}
+  .sub{font-family:var(--sans);font-size:11.5px;letter-spacing:0.24em;text-transform:uppercase;color:var(--pencil);margin:0;}
+
+  .toolbar{
+    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px;
+    margin:16px 0 4px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);
+  }
+  .toolbar input{transform:scale(1.1);accent-color:var(--ink);}
+  .share-btn{
+    font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    background:none;border:1px solid var(--mid);color:var(--ink-soft);border-radius:5px;padding:6px 13px;cursor:pointer;
+  }
+  .share-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+
+  .share-panel{
+    display:none;background:var(--wash);border:1px dashed var(--mid);border-radius:8px;
+    padding:16px 18px;margin:12px 0 4px;font-family:var(--sans);font-size:13px;
+  }
+  .share-panel h4{margin:0 0 4px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink);font-weight:600;}
+  .share-panel p{margin:0 0 12px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+  .share-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex-wrap:wrap;}
+  .share-row .nm{min-width:170px;color:var(--ink);}
+  .share-copy{
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    background:var(--card);border:1px solid rgba(0,0,0,0.3);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer;
+  }
+  .share-copy:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .share-note{font-size:11px;color:var(--pencil);margin-top:8px;}
+
+  .student-banner{
+    display:none;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:0.22em;
+    text-transform:uppercase;color:var(--pencil);margin:12px 0 2px;
+  }
+  body.student .student-banner{display:block;}
+  body.student .toolbar{display:none;}
+
+  /* ---------- tabs & folder ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 0;padding:0 10px;}
+  .tab{
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.06em;
+    padding:9px 13px 7px;background:#DBDBD8;color:var(--ink-soft);border-radius:7px 7px 0 0;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.16);border-bottom:none;user-select:none;
+    transition:background .12s ease;
+  }
+  .tab:hover{background:#E4E4E1;}
+  .tab.active{background:var(--paper);color:var(--ink);}
+  .tab .done-check{color:var(--ink);}
+
+  .folder{
+    background:var(--paper);border:1px solid rgba(0,0,0,0.16);
+    border-radius:0 10px 10px 10px;padding:30px 30px 26px;
+    box-shadow:0 14px 34px rgba(0,0,0,0.13);
+  }
+  body.locked-section .tabs{display:none;}
+  body.locked-section .folder{border-radius:10px;}
+
+  .fac-note{
+    display:none;
+    font-family:var(--sans);font-size:12.5px;line-height:1.65;
+    background:var(--wash);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;
+    padding:12px 16px;margin-bottom:18px;color:var(--ink-soft);
+  }
+  body.facilitator:not(.student) .fac-note{display:block;}
+  .fac-note b{color:var(--ink);}
+  .fac-note .fn-label{font-size:10px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:4px;}
+
+  h2{font-size:24px;margin:0 0 6px;font-weight:normal;letter-spacing:0.01em;}
+  .section-sub{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--pencil);text-transform:uppercase;letter-spacing:0.16em;margin-bottom:16px;}
+  p{line-height:1.6;}
+
+  /* ---------- objectives ---------- */
+  .obj{
+    display:flex;gap:14px;align-items:flex-start;background:var(--card);
+    border:1px solid rgba(0,0,0,0.08);border-left:3px solid var(--ink);
+    padding:13px 16px;margin-bottom:10px;font-size:15.5px;line-height:1.55;border-radius:0 6px 6px 0;
+  }
+  .obj .num{
+    font-family:var(--sans);font-weight:700;font-size:12.5px;color:var(--paper);
+    background:var(--ink);border-radius:50%;min-width:25px;height:25px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .lens-legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px;}
+  .lens-chip{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:0.05em;padding:6px 14px;border-radius:16px;}
+  .lens-chip.research{background:var(--ink);color:var(--paper);}
+  .lens-chip.practice{background:var(--mid);color:var(--paper);}
+  .lens-chip.critical{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);}
+
+  /* ---------- warm-up ---------- */
+  .sort-card{background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;padding:16px;margin-bottom:12px;}
+  .sort-q{font-size:16px;margin-bottom:12px;line-height:1.55;}
+  .sort-btns{display:flex;flex-wrap:wrap;gap:8px;}
+  .sort-btn{font-family:var(--sans);font-size:12px;font-weight:600;border-radius:16px;padding:8px 16px;cursor:pointer;transition:transform .1s ease;}
+  .sort-btn:hover:not(:disabled){transform:translateY(-1px);}
+  .sort-btn:disabled{cursor:default;}
+  .sort-btn.research{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);}
+  .sort-btn.practice{background:var(--mid);color:var(--paper);border:1.5px solid var(--mid);}
+  .sort-btn.critical{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);}
+  .sort-btn.picked-right{outline:3px solid var(--ink);outline-offset:2px;}
+  .sort-btn.picked-wrong{outline:3px dashed var(--light);outline-offset:2px;opacity:0.4;}
+  .sort-fb{font-size:13.5px;margin-top:12px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;display:none;line-height:1.55;}
+  .sort-fb b{color:var(--ink);}
+
+  /* ---------- evidence ---------- */
+  .ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:660px){.ev-grid{grid-template-columns:1fr;}}
+  .ev-card{background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;padding:16px;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease;}
+  .ev-card:hover{box-shadow:0 6px 16px rgba(0,0,0,0.12);transform:translateY(-1px);}
+  .ev-card h3{margin:0 0 4px;font-size:17px;font-weight:normal;}
+  .ev-card .meta{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--pencil);margin-bottom:9px;}
+  .ev-card .more{display:none;font-size:13.5px;line-height:1.6;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;margin-top:8px;}
+  .ev-card.open .more{display:block;}
+  .ev-card .hint{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--light);margin-top:8px;}
+  .ev-card .more b{color:var(--ink);}
+
+  /* ---------- concept stations ---------- */
+  .station{background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;margin-bottom:12px;overflow:hidden;}
+  .station-head{display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;user-select:none;}
+  .station-head:hover{background:var(--wash);}
+  .station-num{
+    font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:0.1em;color:var(--paper);
+    background:var(--ink);border-radius:4px;padding:5px 10px;white-space:nowrap;
+  }
+  .station-head h3{margin:0;font-size:17.5px;font-weight:normal;flex:1;}
+  .station-head .st-hint{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--light);}
+  .station-body{display:none;padding:0 18px 16px;font-size:14.5px;line-height:1.62;color:var(--ink-soft);}
+  .station.open .station-body{display:block;}
+  .station-body b{color:var(--ink);}
+  .st-block{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;}
+  .st-tag{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--pencil);display:block;margin-bottom:6px;}
+  .teachback{
+    background:var(--wash);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;
+    padding:11px 14px;margin-top:12px;font-size:13.5px;color:var(--ink);
+  }
+  .check-btn{
+    margin-top:12px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    background:none;border:1px solid var(--mid);color:var(--ink-soft);border-radius:5px;padding:7px 13px;cursor:pointer;
+  }
+  .check-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .check-body{display:none;margin-top:10px;font-size:13.5px;line-height:1.6;}
+  .check-q{font-weight:bold;color:var(--ink);margin-bottom:8px;}
+  .check-opt{
+    display:block;width:100%;text-align:left;font-family:var(--serif);font-size:13.5px;color:var(--ink);
+    background:var(--paper);border:1px solid rgba(0,0,0,0.18);border-radius:5px;padding:9px 12px;margin-bottom:6px;cursor:pointer;
+  }
+  .check-opt:hover:not(:disabled){background:var(--wash);}
+  .check-opt:disabled{cursor:default;}
+  .check-opt.correct{border:2px solid var(--ink);background:var(--wash);font-weight:bold;}
+  .check-opt.wrong{border:1px dashed var(--light);color:var(--pencil);text-decoration:line-through;}
+  .check-fb{display:none;color:var(--ink-soft);margin-top:6px;font-size:13px;line-height:1.55;}
+
+  /* ---------- quiz ---------- */
+  .progress-row{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--pencil);
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;
+  }
+  .progress-bar{flex:1;height:3px;background:rgba(0,0,0,0.08);margin:0 16px;border-radius:2px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--ink);width:0%;transition:width .35s ease;}
+  .case-tag{
+    display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:0.16em;
+    color:var(--paper);background:var(--ink);padding:4px 12px;border-radius:4px;margin-bottom:14px;
+  }
+  .scenario{
+    font-size:17px;line-height:1.6;margin-bottom:18px;padding:15px 18px;background:var(--card);
+    border:1px solid rgba(0,0,0,0.08);border-left:3px solid var(--mid);border-radius:0 8px 8px 0;
+  }
+  .choices{display:grid;gap:9px;}
+  .choice{
+    text-align:left;font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--card);
+    border:1px solid rgba(0,0,0,0.16);border-radius:7px;padding:12px 15px;cursor:pointer;line-height:1.5;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .choice:hover:not(:disabled){transform:translateX(3px);box-shadow:0 3px 10px rgba(0,0,0,0.1);}
+  .choice:disabled{cursor:default;}
+  .choice.correct{border:2px solid var(--ink);background:var(--wash);font-weight:bold;}
+  .choice.wrong{border:1px dashed var(--light);background:#F8F8F6;color:var(--pencil);text-decoration:line-through;}
+  .choice.reveal-correct{border:2px solid var(--ink);background:var(--wash);}
+  .verdict{margin-top:16px;min-height:20px;}
+  .stamp{
+    display:inline-block;font-family:var(--sans);font-weight:700;letter-spacing:0.18em;
+    font-size:12.5px;padding:7px 15px;border:2.5px solid;border-radius:4px;transform:rotate(-3deg);
+    animation:stampIn .25s ease-out;
+  }
+  .stamp.right{color:var(--ink);border-color:var(--ink);background:var(--wash);}
+  .stamp.wrong{color:var(--pencil);border-color:var(--light);}
+  @keyframes stampIn{from{transform:scale(1.9) rotate(-3deg);opacity:0;}to{transform:scale(1) rotate(-3deg);opacity:1;}}
+  .explanation{font-size:14.5px;line-height:1.6;margin-top:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:13px;}
+  .explanation b{color:var(--ink);}
+  .nav-row{display:flex;justify-content:flex-end;margin-top:18px;}
+  .next-btn{
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);border:none;border-radius:6px;padding:11px 22px;cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,background .15s ease;
+  }
+  .next-btn.show{opacity:1;pointer-events:auto;}
+  .next-btn:hover{background:var(--mid);}
+  .results{text-align:center;}
+  .results .big{font-size:52px;font-family:var(--sans);font-weight:700;margin:8px 0 2px;}
+  .restart-btn{
+    margin-top:14px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:10px 20px;cursor:pointer;
+  }
+  .restart-btn:hover{background:var(--wash);}
+  .review-list{text-align:left;margin-top:22px;display:grid;gap:10px;}
+  .review-item{font-size:13.5px;padding:11px 14px;border-radius:6px;background:var(--card);border:1px solid rgba(0,0,0,0.08);border-left:3px solid var(--line);line-height:1.55;}
+  .review-item.ok{border-left-color:var(--ink);}
+  .review-item.no{border-left-color:var(--light);}
+  .review-item b{color:var(--ink);}
+
+  /* ---------- method match ---------- */
+  .match-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:660px){.match-cols{grid-template-columns:1fr;}}
+  .match-col h3{font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--pencil);margin:0 0 10px;}
+  .match-item{
+    display:block;width:100%;text-align:left;background:var(--card);border:1px solid rgba(0,0,0,0.16);
+    border-radius:7px;padding:11px 13px;margin-bottom:8px;cursor:pointer;font-family:var(--serif);
+    font-size:13.5px;line-height:1.5;color:var(--ink);
+  }
+  .match-item:hover:not(:disabled){box-shadow:0 3px 10px rgba(0,0,0,0.1);}
+  .match-item.selected{border-color:var(--ink);background:var(--wash);box-shadow:0 0 0 2px var(--ink);}
+  .match-item.matched{border:2px solid var(--ink);background:var(--wash);cursor:default;}
+  .match-item.shake{animation:shake .3s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .match-status{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.06em;color:var(--pencil);margin-top:12px;}
+  .match-why{display:none;margin-top:14px;font-size:14px;line-height:1.62;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:13px;}
+  .match-why b{color:var(--ink);}
+
+  /* ---------- discussion ---------- */
+  .disc-card{background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;padding:18px;margin-bottom:14px;}
+  .disc-card h3{margin:0 0 8px;font-size:17px;font-weight:normal;}
+  .disc-q{font-size:15.5px;line-height:1.6;}
+  .thread-btn{
+    margin-top:12px;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    background:none;border:1px solid var(--mid);color:var(--ink-soft);border-radius:5px;padding:6px 12px;cursor:pointer;
+  }
+  .thread-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  body.student .thread-btn, body.student .thread{display:none;}
+  .thread{display:none;font-size:13.5px;color:var(--ink-soft);line-height:1.62;margin-top:12px;border-top:1px solid var(--line);padding-top:11px;}
+  .thread b{color:var(--ink);}
+
+  /* ---------- live quiz ---------- */
+  .live-setup{
+    background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;padding:20px;margin-bottom:16px;
+  }
+  .live-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;}
+  @media(max-width:660px){.live-grid{grid-template-columns:1fr;}}
+  .qr-box{
+    width:200px;height:200px;background:#fff;border:1px solid rgba(0,0,0,0.2);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;padding:8px;
+  }
+  .qr-box img,.qr-box canvas{max-width:100%;max-height:100%;}
+  .qr-caption{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--pencil);text-align:center;margin-top:8px;width:200px;}
+  .code-big{
+    font-family:var(--sans);font-weight:700;font-size:38px;letter-spacing:0.28em;margin:2px 0 10px;
+  }
+  .live-link{
+    font-family:var(--sans);font-size:12px;color:var(--ink-soft);word-break:break-all;
+    background:var(--wash);border:1px solid var(--line);border-radius:5px;padding:9px 11px;margin:8px 0 12px;
+  }
+  .live-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .live-btn{
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    border-radius:6px;padding:11px 20px;cursor:pointer;
+  }
+  .live-btn.primary{background:var(--ink);color:var(--paper);border:none;}
+  .live-btn.primary:hover{background:var(--mid);}
+  .live-btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);}
+  .live-btn.ghost:hover{background:var(--wash);}
+  .live-warn{
+    font-family:var(--sans);font-size:12px;color:var(--ink-soft);background:var(--wash);
+    border-left:3px solid var(--light);padding:9px 13px;border-radius:0 5px 5px 0;margin-top:12px;line-height:1.55;
+  }
+  .board-wrap{background:var(--card);border:1px solid rgba(0,0,0,0.14);border-radius:8px;padding:18px;}
+  .board-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .board-head h3{margin:0;font-size:17px;font-weight:normal;}
+  .board-count{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--pencil);}
+  table.board{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px;}
+  table.board th{
+    text-align:left;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--pencil);
+    border-bottom:2px solid var(--ink);padding:8px 10px;
+  }
+  table.board td{border-bottom:1px solid var(--line);padding:9px 10px;color:var(--ink);}
+  table.board tr:first-child td{font-weight:700;}
+  .board-empty{font-family:var(--sans);font-size:13px;color:var(--pencil);padding:16px 4px;text-align:center;}
+  .live-pill{
+    display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:0.14em;
+    text-transform:uppercase;border-radius:12px;padding:4px 11px;margin-left:8px;
+  }
+  .live-pill.on{background:var(--ink);color:var(--paper);}
+  .live-pill.off{background:var(--wash);color:var(--pencil);border:1px solid var(--line);}
+
+  .join-banner{
+    display:none;text-align:center;font-family:var(--sans);font-size:11.5px;font-weight:600;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);
+    background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:9px;margin:12px 0 2px;
+  }
+
+  .colophon{
+    text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0.26em;color:var(--pencil);text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-rule"></div>
+    <div class="label">Live Class Session</div>
+    <h1>Appraising the Evidence</h1>
+    <div class="by">by Dr. Samuel Nnorom</div>
+    <input type="password" id="pw" placeholder="Class password" autocomplete="off">
+    <button class="gate-btn" onclick="tryUnlock()">Enter Session</button>
+    <div class="gate-err" id="gateErr">That password is not correct. Please try again.</div>
+    <div class="gate-foot">Developed by Dr. Samuel Nnorom</div>
+  </div>
+</div>
+
+<div class="gate" id="nameGate" style="display:none;">
+  <div class="gate-card">
+    <div class="gate-rule"></div>
+    <div class="label">Join the Live Quiz</div>
+    <h1>Welcome</h1>
+    <div class="by">Session <span id="joinCodeLabel"></span> with Dr. Samuel Nnorom</div>
+    <input type="text" id="nameInput" placeholder="Your name" autocomplete="off" maxlength="40">
+    <button class="gate-btn" onclick="tryJoin()">Join</button>
+    <div class="gate-err" id="nameErr">Please enter your name so Dr. Nnorom can see your responses.</div>
+    <div class="gate-foot">Developed by Dr. Samuel Nnorom</div>
+  </div>
+</div>
+
+<div class="desk app" id="app">
+  <div class="letterhead">
+    <h1 class="title">Appraising the Evidence</h1>
+    <div class="byline">A Live Class Session by Dr. Samuel Nnorom</div>
+    <p class="sub">Four texts &nbsp;/&nbsp; Three lenses &nbsp;/&nbsp; One hour</p>
+  </div>
+
+  <div class="student-banner" id="studentBanner">Student Session</div>
+  <div class="join-banner" id="joinBanner"></div>
+
+  <div class="toolbar" id="toolbar">
+    <label><input type="checkbox" id="facMode"> Facilitator mode (timing and teaching notes)</label>
+    <button class="share-btn" onclick="toggleShare()">Student links</button>
+  </div>
+
+  <div class="share-panel" id="sharePanel">
+    <h4>Share with students</h4>
+    <p>Send any of these links (plus the class password) for self-paced study. For the live, name-tracked quiz with the projector board and QR code, use the <b>Live Quiz</b> tab instead.</p>
+    <div id="shareRows"></div>
+    <div class="share-note">Links point to this file's current location. Host the file online (for example, GitHub Pages) so links and QR codes work on student phones.</div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="folder" id="folder"></div>
+
+  <div class="colophon">Appraising the Evidence Live Class Session &nbsp;/&nbsp; Developed by Dr. Samuel Nnorom</div>
+</div>
+
+<script>
+/* Appraising the Evidence Live Class Session. A product of Dr. Samuel Nnorom. */
+
+var PASSWORD = "nnorom";
+var RELAY = "https://ntfy.sh/";
+var TOPIC_PREFIX = "nnorom-appraise-";
+
+/* ---------------- content ---------------- */
+
+var WARMUP = [
+  {q:"“Does the study's design actually support the conclusions it draws? Is the internal validity strong?”", a:"research",
+   fb:"<b>Research Lens.</b> Internal validity, external validity, methods, and fit with existing evidence are the core Research Lens questions in the Appraising Evidence Checklist."},
+  {q:"“Could I actually use this finding in assessment or intervention with my clients?”", a:"practice",
+   fb:"<b>Social Work Practice Lens.</b> Usefulness for practice, alignment with practice activities, and applicability to clients belong to the Practice Lens."},
+  {q:"“Whose ways of knowing were included, and whose were left out?”", a:"critical",
+   fb:"<b>Decolonizing / Critical Lens.</b> Inclusion, ways of knowing, and power and transparency are the three Critical Lens questions."},
+  {q:"“Does this evidence promote social justice, dignity, and the importance of human relationships?”", a:"practice",
+   fb:"<b>Social Work Practice Lens.</b> Alignment with social work ethics (justice, dignity, relationships) sits in the Practice Lens of the checklist."},
+  {q:"“Would these findings generalize beyond the sample that was studied?”", a:"research",
+   fb:"<b>Research Lens.</b> That is external validity, a Research Lens question about generalizability."},
+  {q:"“Who held the power in producing this knowledge, and is that made transparent?”", a:"critical",
+   fb:"<b>Decolonizing / Critical Lens.</b> Power and transparency questions ask us to look at how knowledge was produced and who controlled the narrative."}
+];
+
+var EVIDENCE = [
+  {title:"Foo (2023)", meta:"Healing from Complex Trauma (pp. 23-27)",
+   focus:"Therapeutic strategies for complex trauma, including relational trauma and prolonged abuse.",
+   more:"<b>Key concepts:</b> Somatic Experiencing (body-centered release of stored trauma), Reparenting the Inner Child (attachment wounds and self-compassion), and Cultural Humility (naming systemic oppression in recovery).<br><br><b>Method:</b> Qualitative. Likely case studies, interviews, or phenomenological inquiry.<br><b>Sampling:</b> Purposive (lived experience of complex trauma), possibly snowball for hard-to-reach populations.<br><b>Why it matters:</b> Depth over breadth. This is the right choice for exploring niche therapeutic strategies."},
+  {title:"Smith (2021)", meta:"How the Word Is Passed",
+   focus:"The legacy of slavery and how historical trauma shapes collective memory.",
+   more:"<b>Key themes:</b> Intergenerational transmission of unprocessed historical trauma, and Sites of Memory: monuments, plantations, and museums that confront or erase traumatic histories.<br><br><b>Method:</b> Ethnographic and historical analysis. Interviews, archival research, and site-based observation (for example, Monticello and Angola Prison).<br><b>Sampling:</b> Purposeful selection of sites and narratives, with theoretical sampling to build a nuanced picture of collective memory.<br><b>Why it matters:</b> Ethnography captures the interplay of place and memory that a survey never could."},
+  {title:"Hyland et al. (2021)", meta:"Trauma Exposure",
+   focus:"Epidemiological study of trauma prevalence and risk factors.",
+   more:"<b>Key findings:</b> Over 70% of adults report lifetime exposure to at least one traumatic event. Marginalized communities (BIPOC, LGBTQ+) face disproportionate trauma due to systemic inequities.<br><br><b>Method:</b> Quantitative cross-sectional survey at scale.<br><b>Sampling:</b> Stratified random sampling for proportional subgroup representation, possibly population-based for generalizability.<br><b>Why it matters:</b> Statistical representativeness. This is the design that lets you generalize to the population."},
+  {title:"Daniunaite et al. (2021)", meta:"PTSD in Adolescence",
+   focus:"Developmental impacts of PTSD in teens.",
+   more:"<b>Key insights:</b> Trauma disrupts prefrontal cortex development, impairing emotional regulation. Bullying, family conflict, and socioeconomic instability exacerbate symptoms.<br><br><b>Method:</b> Mixed-methods. Symptom scales and clinical assessments plus interviews or focus groups, possibly longitudinal.<br><b>Sampling:</b> Convenience (schools, clinics, community centers) with stratification to include high-risk groups.<br><b>Why it matters:</b> Mixed methods address both neurobiological (quantitative) and social (qualitative) drivers of PTSD."}
+];
+
+var STATIONS = [
+  {name:"Internal Validity",
+   what:"Internal validity asks: can we trust that the results of a study come from what the researchers say they come from, and not from something else sneaking in? A study has strong internal validity when its design rules out rival explanations, so the conclusions genuinely follow from the evidence.",
+   texts:"Hyland et al. earn strong internal validity through systematic data collection and analysis. Foo's strategies draw internal validity from being well established in trauma therapy. When appraising, ask: what else, besides the researcher's explanation, could have produced this result?",
+   teach:"Teach-back: in 60 seconds, explain internal validity to your partner using one of today's four texts, then name one thing that could have weakened it.",
+   check:{q:"A program evaluation finds students improved after a 6-month intervention, but the students were also maturing naturally over those months. What is at risk?",
+     opts:["Internal validity: maturation is a rival explanation for the improvement","External validity: the sample was too small","Sampling: the students were not paid","Nothing: improvement is improvement"],
+     correct:0,
+     fb:"Right. When something other than the intervention (here, natural maturation) could explain the result, internal validity is threatened."}},
+  {name:"External Validity",
+   what:"External validity asks: do the findings generalize beyond the people, places, and time of the study? A finding can be perfectly trustworthy inside the study (strong internal validity) and still tell us little about other populations if external validity is weak.",
+   texts:"Hyland et al. strengthen external validity with stratified random sampling that mirrors the population. Foo's attention to cultural humility and diverse populations broadens who the strategies can serve. When appraising, ask: who was studied, and who was left out?",
+   teach:"Teach-back: in 60 seconds, give your partner one example from today's texts of a choice that STRENGTHENED external validity and one that would LIMIT it.",
+   check:{q:"A trial excludes everyone who does not speak English. The effect it finds is real for its sample. What is the main concern?",
+     opts:["Internal validity: the effect is not real","External validity: findings may not generalize to non-English speakers","Instrumentation: the survey was translated","There is no concern"],
+     correct:1,
+     fb:"Right. Exclusion does not make the within-study effect false, but it limits who the results can be applied to. That is external validity."}},
+  {name:"Research Designs: Qualitative, Quantitative, and Mixed",
+   what:"Quantitative designs measure with numbers (surveys, scales, prevalence rates) and aim for breadth and generalizability. Qualitative designs explore meaning with words (interviews, case studies, observation) and aim for depth and understanding. Mixed-methods designs combine both. Ethnographic and historical designs are qualitative approaches that study people and meaning in context, including archives and physical places.",
+   texts:"Each of today's texts models one design. Foo: qualitative, for depth on healing strategies. Smith: ethnographic and historical, for place and memory. Hyland et al.: quantitative cross-sectional, for population-level prevalence. Daniunaite et al.: mixed-methods, because adolescent PTSD has both measurable and lived-experience drivers.",
+   teach:"Teach-back: your partner names any of the four texts at random; you answer with its design and one sentence on why that design fits its question.",
+   check:{q:"A researcher wants BOTH the prevalence of burnout among case workers AND a deep understanding of how burnout feels day to day. Which design fits best?",
+     opts:["Quantitative only","Qualitative only","Mixed-methods: a survey for prevalence plus interviews for lived experience","Historical analysis"],
+     correct:2,
+     fb:"Right. When the question has a measurable side and a meaning side, mixed methods serve both, exactly as Daniunaite et al. did with scales plus interviews."}},
+  {name:"Sampling: Who Gets Into the Study",
+   what:"Sampling is how researchers decide who (or what) to study, and every technique trades something for something. Purposive: choose people on purpose for their experience (depth). Snowball: participants recruit others, useful for hard-to-reach groups. Stratified random: split the population into subgroups and sample each proportionally (representativeness). Convenience: study whoever is accessible (speed, but weaker generalizability). Theoretical: select cases step by step as understanding develops.",
+   texts:"Foo: purposive, possibly snowball. Smith: purposeful and theoretical selection of sites. Hyland et al.: stratified random. Daniunaite et al.: convenience with stratification to include high-risk groups. When appraising, ask: does the sampling serve the question, and what does it cost?",
+   teach:"Teach-back: in 60 seconds, explain to your partner why random sampling would have been the WRONG choice for Foo's study, and why convenience sampling alone would have been risky for Hyland's.",
+   check:{q:"A study of a rare, stigmatized experience recruits a few known participants and asks each to introduce other people they trust. Which technique is this?",
+     opts:["Stratified random sampling","Snowball sampling: participants recruit others from a hard-to-reach population","Convenience sampling","Theoretical sampling"],
+     correct:1,
+     fb:"Right. Snowball sampling grows the sample through participants' own networks, which is often the only realistic way to reach hidden or stigmatized populations."}}
+];
+
+var QUIZ = [
+  {tag:"CASE A", scenario:"Hyland et al. (2021) used stratified random sampling so subgroups (race, gender, socioeconomic status) were proportionally represented in their trauma-prevalence survey.",
+   prompt:"Which appraisal strength does this design choice most directly support?",
+   choices:[
+     "External validity: the findings can generalize to the wider population",
+     "Internal validity: the intervention caused the observed change",
+     "Cultural humility: the researchers acknowledged systemic oppression",
+     "Testing effects were eliminated"
+   ], correct:0,
+   explanation:"<b>External validity.</b> Stratified random sampling makes the sample mirror the population, which is exactly what lets prevalence findings (like 70%+ lifetime trauma exposure) generalize. There is no intervention here, so internal validity in the causal sense is not the prize."},
+  {tag:"CASE B", scenario:"Foo (2023) recruited participants purposively, selecting people with lived experience of complex trauma, and possibly used snowball sampling for hard-to-reach populations.",
+   prompt:"What is the best appraisal of this choice?",
+   choices:[
+     "A weakness. The study should have used random sampling like Hyland et al.",
+     "Appropriate. Purposive sampling fits a qualitative aim of depth over breadth when exploring niche therapeutic strategies",
+     "A fatal flaw. Snowball sampling is never acceptable",
+     "Irrelevant. Sampling only matters in quantitative research"
+   ], correct:1,
+   explanation:"<b>Appropriate for the aim.</b> Appraising evidence means judging methods against their purpose. Foo's goal was deep insight into healing frameworks like Somatic Experiencing and Reparenting the Inner Child, and purposive sampling of people with lived experience is the right tool. Random sampling would serve a different goal: generalizability."},
+  {tag:"CASE C", scenario:"Smith (2021) combined interviews, archival research, and visits to plantations, monuments, and museums to study how slavery's legacy shapes collective memory.",
+   prompt:"Which method label and rationale fits best?",
+   choices:[
+     "Quantitative cross-sectional, to measure prevalence of historical trauma",
+     "Randomized controlled trial, to test whether monuments cause trauma",
+     "Ethnographic and historical analysis, because the interplay of place and memory needs context-rich, site-based inquiry",
+     "Meta-analysis, pooling effect sizes across plantation studies"
+   ], correct:2,
+   explanation:"<b>Ethnographic and historical analysis.</b> Sites of memory such as Monticello and Angola Prison cannot be understood through numbers alone. Purposeful selection of symbolically significant sites plus theoretical sampling builds a nuanced understanding of how histories are confronted or erased."},
+  {tag:"CASE D", scenario:"Daniunaite et al. (2021) paired PTSD symptom scales with interviews and focus groups when studying adolescents.",
+   prompt:"Why is a mixed-methods design a good fit for this research question?",
+   choices:[
+     "It is cheaper than running either method alone",
+     "PTSD in teens has both neurobiological drivers (best captured quantitatively) and social, lived-experience drivers (best captured qualitatively)",
+     "Qualitative data alone would have had too much internal validity",
+     "Mixed methods guarantee a representative sample"
+   ], correct:1,
+   explanation:"<b>Both kinds of drivers need both kinds of data.</b> Symptom scales capture the neurobiological picture (for example, disrupted prefrontal cortex development and emotional regulation), while interviews surface social triggers like bullying, family conflict, and socioeconomic instability. Mixed methods balance depth and demographic diversity."},
+  {tag:"CASE E", scenario:"You are appraising Foo (2023) with the checklist and note that cultural humility and attention to systemic oppression are woven through the therapeutic strategies.",
+   prompt:"Under the checklist, this observation speaks most directly to which lens and criterion?",
+   choices:[
+     "Research Lens: internal validity",
+     "Decolonizing/Critical Lens: inclusion, ways of knowing, and power",
+     "Research Lens: instrumentation",
+     "Practice Lens: cost-effectiveness of the intervention"
+   ], correct:1,
+   explanation:"<b>Decolonizing/Critical Lens.</b> Cultural humility and naming systemic oppression are about whose knowledge counts and how power operates in trauma recovery. Those are the Critical Lens criteria of inclusion, ways of knowing, and power and transparency. (It also boosts external validity, but the most direct hit is the Critical Lens.)"},
+  {tag:"CASE F", scenario:"A classmate says: 'Hyland et al. found over 70% of adults experience trauma, so this study is useful for practice.' You want to appraise that claim with the Practice Lens.",
+   prompt:"Which is the strongest Practice-Lens justification?",
+   choices:[
+     "The large sample size proves the study is internally valid",
+     "Prevalence and risk-factor data help practitioners identify at-risk populations and target assessment and intervention, and the focus on marginalized communities aligns with social work ethics",
+     "The study is useful because it was published recently",
+     "Practice usefulness cannot be judged from an epidemiological study"
+   ], correct:1,
+   explanation:"<b>Usefulness, alignment, applicability, ethics.</b> The Practice Lens asks whether evidence supports practice activities (assessment, intervention), applies to clients, and aligns with social work ethics. Prevalence data pointing to disproportionate trauma among BIPOC and LGBTQ+ communities does all of that. Publication date and sample size alone do not."},
+  {tag:"CASE G", scenario:"Smith (2021) argues that unprocessed historical trauma, like systemic racism, perpetuates psychological harm across generations, while Daniunaite et al. show that socioeconomic instability worsens adolescent PTSD.",
+   prompt:"Read together, these texts best illustrate which cross-cutting theme?",
+   choices:[
+     "Intergenerational transmission of trauma compounded by systemic oppression: historical and present-day inequities interact",
+     "That trauma only affects adolescents",
+     "That qualitative research contradicts quantitative research",
+     "That historical trauma is unrelated to current clinical practice"
+   ], correct:0,
+   explanation:"<b>Intergenerational trauma meets intersectionality.</b> Smith's historical lens shows how the past transmits harm. Hyland and Daniunaite show how present systemic oppression (racism, poverty) exacerbates it. Marginalized adolescents face compounded risk from cultural, historical, and socioeconomic factors at once."},
+  {tag:"CASE H", scenario:"Foo's somatic and cultural-humility approaches emphasize acknowledging what happened in the body and in society. Smith calls for truth-telling in historical narratives.",
+   prompt:"What healing-framework connection do the texts support?",
+   choices:[
+     "Healing is purely individual, and history should stay out of the therapy room",
+     "Acknowledgment and truth-telling operate at both the personal level (somatic work, self-compassion) and the collective level (confronting historical narratives), and interventions can integrate historical accountability",
+     "Somatic Experiencing replaces the need for historical analysis",
+     "Truth-telling is only relevant for museums, not practice"
+   ], correct:1,
+   explanation:"<b>Personal and collective healing align.</b> Foo's frameworks release trauma stored in the body and repair attachment wounds. Smith's truth-telling confronts trauma stored in collective memory. The discussion question at the heart of this session, how trauma interventions can integrate historical accountability, lives exactly at this intersection."}
+];
+
+var MATCH_LEFT = [
+  {id:"foo", label:"Foo (2023): Healing from Complex Trauma"},
+  {id:"smith", label:"Smith (2021): How the Word Is Passed"},
+  {id:"hyland", label:"Hyland et al. (2021): Trauma Exposure"},
+  {id:"dani", label:"Daniunaite et al. (2021): PTSD in Adolescence"}
+];
+var MATCH_RIGHT = [
+  {id:"hyland", label:"Quantitative cross-sectional survey. Stratified random sampling. Aims for statistical representativeness."},
+  {id:"dani", label:"Mixed-methods (scales plus interviews). Convenience plus stratified sampling. Balances depth and diversity."},
+  {id:"foo", label:"Qualitative inquiry. Purposive (possibly snowball) sampling. Depth over breadth."},
+  {id:"smith", label:"Ethnographic and historical analysis. Purposeful and theoretical sampling of sites. Context-rich."}
+];
+var MATCH_WHY = "<b>Why these choices matter:</b> Foo's purposive sampling fits exploring niche therapeutic strategies. Smith's ethnography captures place and memory. Hyland's stratified random sampling ensures findings reflect population diversity. Daniunaite's mixed methods address both neurobiological and social drivers of PTSD. Appraisal is not about ranking methods. It is about judging fit between method and question.";
+
+var DISCUSS = [
+  {title:"Discussion 1: Interventions and Historical Accountability",
+   q:"How can trauma interventions (Foo) integrate historical accountability (Smith)? What would it look like for a clinician to bring 'truth-telling' into somatic or inner-child work?",
+   thread:"<b>Threads to pull:</b> Cultural humility as the bridge, naming systemic oppression inside the therapy room. Sites of memory as tools for collective processing. The risk of individualizing harm that is structural. Push groups toward one concrete practice example."},
+  {title:"Discussion 2: Policy and Disparities",
+   q:"What policies might reduce disparities in trauma exposure (Hyland) and adolescent PTSD (Daniunaite)? Which level, school, community, or state, would you target first, and why?",
+   thread:"<b>Threads to pull:</b> Hyland's 70%+ prevalence and disproportionate exposure for BIPOC and LGBTQ+ communities. Daniunaite's social triggers (bullying, family conflict, socioeconomic instability). Connect epidemiological evidence to advocacy, a core social work ethic."},
+  {title:"Discussion 3: Appraisal in the Wild",
+   q:"You have 10 minutes with a new client population and can only read one of these four texts first. Which do you choose, and which lens drove your decision?",
+   thread:"<b>Threads to pull:</b> There is no single right answer. The point is students justifying choices using checklist language (validity, applicability to clients, inclusion, power). Listen for lens vocabulary and name it aloud when you hear it."}
+];
+
+var SECTIONS = [
+  {id:"objectives", label:"1 Objectives", fac:"<b>0:00 to 0:04.</b> Read the objectives aloud, or have four students each read one. Ask: 'Which of these do you feel least confident about?' A 30-second hands-up sets your emphasis for the hour."},
+  {id:"warmup", label:"2 Warm-Up", fac:"<b>0:04 to 0:11. Live on student phones, or projected.</b> If you started a live session on the Live Quiz tab, students answer on their own devices and you watch names land on the board. Otherwise project and vote aloud. Momentum matters: keep it brisk."},
+  {id:"evidence", label:"3 The Evidence", fac:"<b>0:11 to 0:18. Own devices, pairs.</b> Each pair opens two cards and prepares a 30-second summary of 'what this text is and why its method fits.' Cold-call two pairs. This seeds the stations, the Lens Lab, and the Method Match."},
+  {id:"concepts", label:"4 Concept Stations", fac:"<b>0:18 to 0:26. Breakout stations, groups of 3 or 4.</b> Assign each group ONE station. They read it, take the self-check, and prepare the teach-back. Then each group teaches its concept to the class in 60 seconds. Every concept here appears in the Lens Lab and the Method Match, so this is their preparation."},
+  {id:"quiz", label:"5 Lens Lab", fac:"<b>0:26 to 0:39. Live quiz on student phones.</b> Eight cases. With a live session running, watch the board on the Live Quiz tab to see who is landing which cases, then revisit the hardest one on the projector. Students who finish early: 'write a ninth case for a neighbor.'"},
+  {id:"match", label:"6 Method Match", fac:"<b>0:39 to 0:46. Live quiz on student phones, or projected.</b> Match each article to its method and sampling profile. Wrong picks shake. Right picks lock. First-try matches earn the point on the live board."},
+  {id:"discuss", label:"7 Discussion", fac:"<b>0:46 to 0:54. Small groups of 3 or 4.</b> Assign each group ONE question, 5 minutes, then 90-second report-backs. 'Threads to pull' buttons are for YOU. Open them if a group stalls."},
+  {id:"live", label:"8 Live Quiz", fac:"<b>Before class:</b> host this file online (GitHub: create a repository, upload this file named index.html, turn on Pages in Settings). <b>In class, 0:54 to 1:00 for the finale, or run it alongside sections 2, 5, and 6:</b> start the session, project this tab, students scan the QR, enter the password and their name, and answer on their phones while the board fills in live. Close by celebrating the top of the board and revisiting the weakest item."}
+];
+
+/* ---------------- mode & gate ---------------- */
+var studentMode = false;
+var lockedSection = null;
+var joinCode = null;
+
+function parseMode(){
+  var h = (location.hash || "").replace("#","");
+  if(h.indexOf("join-") === 0){
+    var code = h.slice(5).replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+    if(code){
+      studentMode = true;
+      joinCode = code;
+      document.body.classList.add("student");
+    }
+    return;
+  }
+  if(h.indexOf("student") === 0){
+    studentMode = true;
+    document.body.classList.add("student");
+    var rest = h.replace("student","").replace(/^-/,"");
+    if(rest && rest !== "live"){
+      for(var i=0;i<SECTIONS.length;i++){
+        if(SECTIONS[i].id === rest){ lockedSection = i; break; }
+      }
+    }
+    if(lockedSection !== null){
+      document.body.classList.add("locked-section");
+      activeSection = lockedSection;
+      document.getElementById("studentBanner").textContent = "Student Session: " + SECTIONS[lockedSection].label.replace(/^\d+\s*/,"");
+    }
+  }
+}
+
+function sectionAllowed(id){
+  if(joinCode) return id==="warmup" || id==="quiz" || id==="match";
+  if(studentMode) return id !== "live";
+  return true;
+}
+
+function tryUnlock(){
+  var val = (document.getElementById("pw").value || "").trim().toLowerCase();
+  if(val === PASSWORD){
+    document.getElementById("gate").style.display = "none";
+    if(joinCode){
+      document.getElementById("joinCodeLabel").textContent = joinCode;
+      document.getElementById("nameGate").style.display = "flex";
+      var ni = document.getElementById("nameInput");
+      if(ni.focus) ni.focus();
+    } else {
+      document.getElementById("app").style.display = "block";
+      render();
+    }
+  } else {
+    document.getElementById("gateErr").style.display = "block";
+    document.getElementById("pw").value = "";
+    document.getElementById("pw").focus();
+  }
+}
+
+function tryJoin(){
+  var name = (document.getElementById("nameInput").value || "").trim();
+  if(!name){
+    document.getElementById("nameErr").style.display = "block";
+    return;
+  }
+  live.name = name.slice(0,40);
+  live.code = joinCode;
+  live.enabled = true;
+  document.getElementById("nameGate").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("studentBanner").textContent = "Live Quiz Portal";
+  var jb = document.getElementById("joinBanner");
+  jb.textContent = "Joined session " + joinCode + " as " + live.name;
+  jb.style.display = "block";
+  for(var i=0;i<SECTIONS.length;i++){ if(SECTIONS[i].id==="warmup"){ activeSection = i; break; } }
+  report("join", {});
+  render();
+}
+
+/* ---------------- live relay ---------------- */
+var live = {code:null, name:null, enabled:false, es:null, roster:{}, listening:false};
+
+function topicFor(code){ return TOPIC_PREFIX + String(code).toLowerCase(); }
+
+function report(type, payload){
+  if(!live.enabled || !live.code) return;
+  var body = {v:1, type:type, name:live.name, ts:Date.now()};
+  for(var k in payload){ body[k] = payload[k]; }
+  try{
+    fetch(RELAY + topicFor(live.code), {method:"POST", body:JSON.stringify(body)})["catch"](function(){});
+  }catch(e){}
+}
+
+function randomCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var out = "";
+  for(var i=0;i<4;i++){ out += chars.charAt(Math.floor(Math.random()*chars.length)); }
+  return out;
+}
+
+function startLiveSession(){
+  live.code = randomCode();
+  live.roster = {};
+  startListening();
+  renderLive();
+}
+
+function endLiveSession(){
+  if(live.es){ try{ live.es.close(); }catch(e){} live.es = null; }
+  live.listening = false;
+  live.code = null;
+  live.roster = {};
+  renderLive();
+}
+
+function startListening(){
+  if(typeof EventSource === "undefined" || !live.code) return;
+  if(live.es){ try{ live.es.close(); }catch(e){} }
+  live.es = new EventSource(RELAY + topicFor(live.code) + "/sse");
+  live.listening = true;
+  live.es.onmessage = function(ev){
+    try{
+      var outer = JSON.parse(ev.data);
+      if(!outer || !outer.message) return;
+      var e = JSON.parse(outer.message);
+      applyEvent(e);
+    }catch(err){}
+  };
+}
+
+function applyEvent(e){
+  if(!e || !e.name || !e.type) return;
+  var key = String(e.name).slice(0,40);
+  if(!live.roster[key]) live.roster[key] = {warm:{}, lab:{}, match:{}, joined:false};
+  var r = live.roster[key];
+  if(e.type === "join") r.joined = true;
+  else if(e.type === "warmup" && e.item !== undefined){ if(r.warm[e.item] === undefined) r.warm[e.item] = !!e.right; }
+  else if(e.type === "lab" && e.item !== undefined){ if(r.lab[e.item] === undefined) r.lab[e.item] = !!e.right; }
+  else if(e.type === "match" && e.item !== undefined){ if(r.match[e.item] === undefined) r.match[e.item] = !!e.right; }
+  updateBoard();
+}
+
+function scoreOf(r){
+  var s = 0, k;
+  for(k in r.warm){ if(r.warm[k]) s++; }
+  for(k in r.lab){ if(r.lab[k]) s++; }
+  for(k in r.match){ if(r.match[k]) s++; }
+  return s;
+}
+function countRight(obj){ var n=0,k; for(k in obj){ if(obj[k]) n++; } return n; }
+function countAll(obj){ var n=0,k; for(k in obj){ n++; } return n; }
+
+function updateBoard(){
+  var tb = document.getElementById("liveBoard");
+  if(!tb) return;
+  var names = Object.keys(live.roster);
+  var cnt = document.getElementById("boardCount");
+  if(cnt) cnt.textContent = names.length + (names.length===1 ? " student" : " students");
+  if(names.length === 0){
+    tb.innerHTML = '<tr><td colspan="5"><div class="board-empty">Waiting for students to scan and join&hellip;</div></td></tr>';
+    return;
+  }
+  names.sort(function(a,b){ return scoreOf(live.roster[b]) - scoreOf(live.roster[a]) || a.localeCompare(b); });
+  var html = "";
+  names.forEach(function(n){
+    var r = live.roster[n];
+    html += "<tr><td>" + escapeHtml(n) + "</td>"
+      + "<td>" + countRight(r.warm) + " / " + countAll(r.warm) + " of 6</td>"
+      + "<td>" + countRight(r.lab) + " / " + countAll(r.lab) + " of 8</td>"
+      + "<td>" + countRight(r.match) + " / " + countAll(r.match) + " of 4</td>"
+      + "<td><b>" + scoreOf(r) + "</b></td></tr>";
+  });
+  tb.innerHTML = html;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------------- share panel ---------------- */
+function toggleShare(){
+  var p = document.getElementById("sharePanel");
+  var open = p.style.display === "block";
+  p.style.display = open ? "none" : "block";
+  if(!open) buildShareRows();
+}
+function baseUrl(){ return location.href.split("#")[0]; }
+function buildShareRows(){
+  var rows = [
+    {nm:"Full student session", hash:"student"},
+    {nm:"Warm-Up only", hash:"student-warmup"},
+    {nm:"Concept Stations only", hash:"student-concepts"},
+    {nm:"Lens Lab only", hash:"student-quiz"},
+    {nm:"Method Match only", hash:"student-match"}
+  ];
+  var el = document.getElementById("shareRows");
+  el.innerHTML = "";
+  rows.forEach(function(r){
+    var div = document.createElement("div");
+    div.className = "share-row";
+    var span = document.createElement("span");
+    span.className = "nm"; span.textContent = r.nm;
+    var btn = document.createElement("button");
+    btn.className = "share-copy"; btn.textContent = "Copy link";
+    btn.onclick = function(){
+      copyText(baseUrl() + "#" + r.hash);
+      btn.textContent = "Copied";
+      setTimeout(function(){ btn.textContent = "Copy link"; }, 2000);
+    };
+    div.appendChild(span); div.appendChild(btn);
+    el.appendChild(div);
+  });
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)["catch"](function(){ fallbackCopy(text); });
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------------- state ---------------- */
+var activeSection = 0;
+var quizIdx = 0;
+var quizAnswers = {};
+var visited = {};
+var matchSelected = null;
+var matchDone = {};
+var matchTried = {};
+var checkAnswers = {};
+
+var tabsEl = document.getElementById("tabs");
+var folderEl = document.getElementById("folder");
+document.getElementById("facMode").addEventListener("change", function(e){
+  document.body.classList.toggle("facilitator", e.target.checked);
+});
+document.getElementById("pw").addEventListener("keydown", function(e){
+  if(e.key === "Enter") tryUnlock();
+});
+document.getElementById("nameInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") tryJoin();
+});
+
+function buildTabs(){
+  if(lockedSection !== null){ tabsEl.innerHTML = ""; return; }
+  tabsEl.innerHTML = "";
+  SECTIONS.forEach(function(s, i){
+    if(!sectionAllowed(s.id)) return;
+    var t = document.createElement("div");
+    t.className = "tab" + (i===activeSection ? " active" : "");
+    t.innerHTML = s.label + (visited[s.id] ? ' <span class="done-check">&#10003;</span>' : "");
+    t.onclick = function(){ activeSection = i; render(); };
+    tabsEl.appendChild(t);
+  });
+}
+
+function facNote(){
+  if(studentMode) return "";
+  var s = SECTIONS[activeSection];
+  return '<div class="fac-note"><span class="fn-label">Facilitator Note</span>' + s.fac + '</div>';
+}
+
+function render(){
+  if(!sectionAllowed(SECTIONS[activeSection].id)){
+    for(var i=0;i<SECTIONS.length;i++){ if(sectionAllowed(SECTIONS[i].id)){ activeSection = i; break; } }
+  }
+  buildTabs();
+  var id = SECTIONS[activeSection].id;
+  visited[id] = true;
+  if(id==="objectives") renderObjectives();
+  else if(id==="warmup") renderWarmup();
+  else if(id==="evidence") renderEvidence();
+  else if(id==="concepts") renderConcepts();
+  else if(id==="quiz") renderQuiz();
+  else if(id==="match") renderMatch();
+  else if(id==="discuss") renderDiscuss();
+  else if(id==="live") renderLive();
+  buildTabs();
+}
+
+/* ---------------- objectives ---------------- */
+function renderObjectives(){
+  var objs = [
+    "Name the three lenses of the Appraising Evidence Checklist (Research, Social Work Practice, and Decolonizing/Critical) and the questions each one asks.",
+    "Define the core appraisal concepts: internal validity, external validity, sampling techniques, and qualitative, quantitative, and mixed research designs.",
+    "Identify the research method and sampling technique used in each of the four texts (Foo 2023; Smith 2021; Hyland et al. 2021; Daniunaite et al. 2021) and explain why each choice fits its question.",
+    "Appraise evidence for validity, practice usefulness, and inclusion and power, using checklist language rather than gut feeling.",
+    "Connect findings across texts (intergenerational trauma, intersectionality, healing frameworks) and reflect on one concrete implication for your own practice."
+  ];
+  var html = facNote() + '<h2>By the end of this hour, you will be able to&hellip;</h2><div class="section-sub">Learning objectives</div>';
+  objs.forEach(function(o,i){
+    html += '<div class="obj"><span class="num">'+(i+1)+'</span><span>'+o+'</span></div>';
+  });
+  html += '<div class="lens-legend"><span class="lens-chip research">Research Lens</span><span class="lens-chip practice">SW Practice Lens</span><span class="lens-chip critical">Decolonizing / Critical Lens</span></div>';
+  html += '<p style="font-size:14.5px;color:var(--ink-soft);">These three shades follow you through the whole session. Every question we ask today belongs to one of these lenses.</p>';
+  folderEl.innerHTML = html;
+}
+
+/* ---------------- warm-up ---------------- */
+function renderWarmup(){
+  var html = facNote() + '<h2>Warm-Up: Which Lens Is Asking?</h2><div class="section-sub">'+(joinCode ? 'Answer on your device. Your responses reach Dr. Nnorom live.' : 'Vote as a class, then click to check / about 7 minutes')+'</div>';
+  WARMUP.forEach(function(w,i){
+    html += '<div class="sort-card" id="sc'+i+'"><div class="sort-q">'+w.q+'</div><div class="sort-btns">'
+      + '<button class="sort-btn research" onclick="pickLens('+i+',\'research\')">Research</button>'
+      + '<button class="sort-btn practice" onclick="pickLens('+i+',\'practice\')">SW Practice</button>'
+      + '<button class="sort-btn critical" onclick="pickLens('+i+',\'critical\')">Decolonizing/Critical</button>'
+      + '</div><div class="sort-fb" id="fb'+i+'"></div></div>';
+  });
+  folderEl.innerHTML = html;
+}
+function pickLens(i, lens){
+  var card = document.getElementById("sc"+i);
+  var btns = card.querySelectorAll(".sort-btn");
+  var right = WARMUP[i].a === lens;
+  btns.forEach(function(b){
+    b.disabled = true;
+    var isThis = b.classList.contains(lens);
+    var isAns = b.classList.contains(WARMUP[i].a);
+    if(isThis && right) b.classList.add("picked-right");
+    else if(isThis && !right) b.classList.add("picked-wrong");
+    if(isAns && !right) b.classList.add("picked-right");
+  });
+  var fb = document.getElementById("fb"+i);
+  fb.innerHTML = (right ? "Correct. " : "Not quite. ") + WARMUP[i].fb;
+  fb.style.display = "block";
+  report("warmup", {item:i, pick:lens, right:right});
+}
+
+/* ---------------- evidence ---------------- */
+function renderEvidence(){
+  var html = facNote() + '<h2>Meet the Evidence</h2><div class="section-sub">Click each card to open its file / about 7 minutes</div><div class="ev-grid">';
+  EVIDENCE.forEach(function(e,i){
+    html += '<div class="ev-card" id="ev'+i+'" onclick="toggleEv('+i+')"><h3>'+e.title+'</h3><div class="meta">'+e.meta+'</div><div>'+e.focus+'</div><div class="more">'+e.more+'</div><div class="hint">Click to open / close</div></div>';
+  });
+  html += '</div>';
+  folderEl.innerHTML = html;
+}
+function toggleEv(i){ document.getElementById("ev"+i).classList.toggle("open"); }
+
+/* ---------------- concept stations ---------------- */
+function renderConcepts(){
+  var html = facNote() + '<h2>Concept Stations</h2><div class="section-sub">Break out, master one station, teach it back / about 8 minutes</div>'
+    + '<p style="font-size:14.5px;color:var(--ink-soft);margin-top:0;">Everything tested in the Lens Lab and the Method Match is defined here. In groups, take one station: read it, pass the self-check, and prepare your 60-second teach-back for the class.</p>';
+  STATIONS.forEach(function(s,i){
+    html += '<div class="station" id="st'+i+'">'
+      + '<div class="station-head" onclick="toggleStation('+i+')">'
+      + '<span class="station-num">Station '+(i+1)+'</span><h3>'+s.name+'</h3><span class="st-hint">Open</span></div>'
+      + '<div class="station-body">'
+      + '<div><span class="st-tag">What it means</span>'+s.what+'</div>'
+      + '<div class="st-block"><span class="st-tag">In today\'s texts</span>'+s.texts+'</div>'
+      + '<div class="teachback">'+s.teach+'</div>'
+      + '<button class="check-btn" onclick="event.stopPropagation();toggleCheck('+i+')">Self-check</button>'
+      + '<div class="check-body" id="cb'+i+'"><div class="check-q">'+s.check.q+'</div><div id="copts'+i+'"></div><div class="check-fb" id="cfb'+i+'"></div></div>'
+      + '</div></div>';
+  });
+  folderEl.innerHTML = html;
+  STATIONS.forEach(function(s,i){
+    var wrap = document.getElementById("copts"+i);
+    s.check.opts.forEach(function(o,j){
+      var b = document.createElement("button");
+      b.className = "check-opt";
+      b.textContent = o;
+      b.onclick = function(ev){ ev.stopPropagation(); pickCheck(i,j); };
+      wrap.appendChild(b);
+    });
+    if(checkAnswers[i] !== undefined) showCheck(i, checkAnswers[i]);
+  });
+}
+function toggleStation(i){ document.getElementById("st"+i).classList.toggle("open"); }
+function toggleCheck(i){
+  var el = document.getElementById("cb"+i);
+  el.style.display = el.style.display==="block" ? "none" : "block";
+}
+function pickCheck(i,j){
+  if(checkAnswers[i] !== undefined) return;
+  checkAnswers[i] = j;
+  showCheck(i,j);
+}
+function showCheck(i,j){
+  var s = STATIONS[i];
+  var wrap = document.getElementById("copts"+i);
+  var btns = wrap.querySelectorAll(".check-opt");
+  btns.forEach(function(b){ b.disabled = true; });
+  var right = j === s.check.correct;
+  if(btns[j]) btns[j].classList.add(right ? "correct" : "wrong");
+  if(!right && btns[s.check.correct]) btns[s.check.correct].classList.add("correct");
+  var fb = document.getElementById("cfb"+i);
+  fb.innerHTML = (right ? "" : "Not quite. ") + s.check.fb;
+  fb.style.display = "block";
+  document.getElementById("cb"+i).style.display = "block";
+}
+
+/* ---------------- quiz ---------------- */
+function renderQuiz(){
+  if(quizIdx >= QUIZ.length){ renderQuizResults(); return; }
+  var q = QUIZ[quizIdx];
+  var total = QUIZ.length;
+  var html = facNote()
+    + '<div class="progress-row"><span>Lens Lab: appraise the case</span><div class="progress-bar"><div class="progress-fill" style="width:'+(quizIdx/total)*100+'%"></div></div><span>'+(quizIdx+1)+' / '+total+'</span></div>'
+    + '<div class="case-tag">'+q.tag+'</div>'
+    + '<div class="scenario">'+q.scenario+'</div>'
+    + '<div class="section-sub">'+q.prompt+'</div>'
+    + '<div class="choices" id="choices"></div>'
+    + '<div class="verdict" id="verdict"></div>'
+    + '<div class="nav-row"><button class="next-btn" id="nextBtn">Next Case &raquo;</button></div>';
+  folderEl.innerHTML = html;
+
+  var choicesEl = document.getElementById("choices");
+  q.choices.forEach(function(c,i){
+    var btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = c;
+    btn.onclick = function(){ quizPick(i, q); };
+    choicesEl.appendChild(btn);
+  });
+  var prev = quizAnswers[quizIdx];
+  if(prev !== undefined){ quizShowAnswered(prev, q); }
+  document.getElementById("nextBtn").onclick = function(){ quizIdx += 1; render(); };
+}
+function quizPick(i, q){
+  if(quizAnswers[quizIdx] !== undefined) return;
+  quizAnswers[quizIdx] = i;
+  report("lab", {item:quizIdx, pick:i, right:i===q.correct});
+  quizShowAnswered(i, q);
+}
+function quizShowAnswered(i, q){
+  var buttons = document.querySelectorAll("#choices .choice");
+  buttons.forEach(function(b){ b.disabled = true; });
+  var isRight = i === q.correct;
+  if(buttons[i]) buttons[i].classList.add(isRight ? "correct" : "wrong");
+  if(!isRight && buttons[q.correct]) buttons[q.correct].classList.add("reveal-correct");
+  document.getElementById("verdict").innerHTML =
+    '<span class="stamp '+(isRight?'right':'wrong')+'">'+(isRight?'CASE CLOSED':'RECONSIDER')+'</span>'
+    + '<div class="explanation">'+q.explanation+'</div>';
+  document.getElementById("nextBtn").classList.add("show");
+}
+function renderQuizResults(){
+  var total = QUIZ.length, score = 0;
+  QUIZ.forEach(function(q,i){ if(quizAnswers[i] === q.correct) score++; });
+  var review = QUIZ.map(function(q,i){
+    var ok = quizAnswers[i] === q.correct;
+    return '<div class="review-item '+(ok?'ok':'no')+'"><b>'+q.tag+':</b> '+(ok ? 'Closed correctly' : 'Worth revisiting: '+q.choices[q.correct])+'</div>';
+  }).join("");
+  folderEl.innerHTML = facNote()
+    + '<div class="results"><div class="section-sub">Lens Lab complete</div>'
+    + '<div class="big">'+score+'/'+total+'</div><p>cases closed correctly</p>'
+    + '<button class="restart-btn" onclick="quizRestart()">Reopen the Lab</button>'
+    + '<div class="review-list">'+review+'</div></div>';
+}
+function quizRestart(){ quizIdx = 0; quizAnswers = {}; render(); }
+
+/* ---------------- method match ---------------- */
+function renderMatch(){
+  var html = facNote() + '<h2>Method Match</h2><div class="section-sub">Click an article, then click its method and sampling profile / about 7 minutes</div><div class="match-cols">';
+  html += '<div class="match-col"><h3>Articles</h3>';
+  MATCH_LEFT.forEach(function(m){
+    html += '<button class="match-item'+(matchDone[m.id]?' matched':'')+'" id="L-'+m.id+'" onclick="matchLeft(\''+m.id+'\')">'+m.label+'</button>';
+  });
+  html += '</div><div class="match-col"><h3>Method and Sampling Profiles</h3>';
+  MATCH_RIGHT.forEach(function(m){
+    html += '<button class="match-item'+(matchDone[m.id]?' matched':'')+'" id="R-'+m.id+'" onclick="matchRight(\''+m.id+'\')">'+m.label+'</button>';
+  });
+  html += '</div></div><div class="match-status" id="matchStatus">'+matchStatusText()+'</div><div class="match-why" id="matchWhy">'+MATCH_WHY+'</div>';
+  folderEl.innerHTML = html;
+  if(matchSelected && !matchDone[matchSelected]){
+    var el = document.getElementById("L-"+matchSelected);
+    if(el) el.classList.add("selected");
+  }
+  maybeShowWhy();
+}
+function matchStatusText(){
+  var n = Object.keys(matchDone).length;
+  return n===4 ? "All four matched. Read the summary below aloud." : n + " of 4 matched. " + (matchSelected ? "Now click the matching profile on the right." : "Click an article on the left to start.");
+}
+function matchLeft(id){
+  if(matchDone[id]) return;
+  matchSelected = id;
+  MATCH_LEFT.forEach(function(m){
+    var el = document.getElementById("L-"+m.id);
+    el.classList.toggle("selected", m.id===id && !matchDone[m.id]);
+  });
+  document.getElementById("matchStatus").textContent = matchStatusText();
+}
+function matchRight(id){
+  if(matchDone[id] || !matchSelected) return;
+  var rEl = document.getElementById("R-"+id);
+  var lEl = document.getElementById("L-"+matchSelected);
+  var target = matchSelected;
+  if(id === matchSelected){
+    matchDone[id] = true;
+    rEl.classList.add("matched");
+    lEl.classList.add("matched");
+    lEl.classList.remove("selected");
+    matchSelected = null;
+    if(!matchTried[target]){ report("match", {item:target, right:true}); }
+    matchTried[target] = true;
+  } else {
+    rEl.classList.add("shake");
+    setTimeout(function(){ rEl.classList.remove("shake"); }, 320);
+    if(!matchTried[target]){ report("match", {item:target, right:false}); }
+    matchTried[target] = true;
+  }
+  document.getElementById("matchStatus").textContent = matchStatusText();
+  maybeShowWhy();
+  buildTabs();
+}
+function maybeShowWhy(){
+  if(Object.keys(matchDone).length===4){
+    document.getElementById("matchWhy").style.display = "block";
+  }
+}
+
+/* ---------------- discussion ---------------- */
+function renderDiscuss(){
+  var html = facNote() + '<h2>Critical Connections</h2><div class="section-sub">Small groups / one question each / about 8 minutes</div>';
+  DISCUSS.forEach(function(d,i){
+    html += '<div class="disc-card"><h3>'+d.title+'</h3><div class="disc-q">'+d.q+'</div>'
+      + '<button class="thread-btn" onclick="toggleThread('+i+')">Facilitator: threads to pull</button>'
+      + '<div class="thread" id="th'+i+'">'+d.thread+'</div></div>';
+  });
+  folderEl.innerHTML = html;
+}
+function toggleThread(i){
+  var el = document.getElementById("th"+i);
+  el.style.display = el.style.display==="block" ? "none" : "block";
+}
+
+/* ---------------- live quiz tab ---------------- */
+function renderLive(){
+  var html = facNote() + '<h2>Live Quiz'
+    + '<span class="live-pill '+(live.listening?'on':'off')+'">'+(live.listening?'Session live':'No session')+'</span></h2>'
+    + '<div class="section-sub">Students scan, join with their name, and answer on their phones while this board fills in</div>';
+
+  if(!live.code){
+    html += '<div class="live-setup">'
+      + '<p style="margin-top:0;font-size:15px;">Start a session to generate a join code, a QR code, and a live response board covering the Warm-Up (6 items), the Lens Lab (8 cases), and the Method Match (4 pairs). First-try correct answers score one point each, 18 points possible.</p>'
+      + '<div class="live-actions"><button class="live-btn primary" onclick="startLiveSession()">Start live session</button></div>';
+    if(location.protocol === "file:"){
+      html += '<div class="live-warn"><b>Hosting needed:</b> this file is open from your computer, so a QR code would not reach student phones yet. Host it first: on GitHub, create a repository, upload this file renamed to index.html, then Settings, Pages, deploy from the main branch. Open the published link and start the session from there.</div>';
+    }
+    html += '</div>';
+  } else {
+    var url = baseUrl() + "#join-" + live.code;
+    html += '<div class="live-setup"><div class="live-grid">'
+      + '<div><div class="qr-box" id="qrBox"></div><div class="qr-caption">Scan to join</div></div>'
+      + '<div>'
+      + '<div class="section-sub" style="margin-bottom:4px;">Session code</div>'
+      + '<div class="code-big">'+live.code+'</div>'
+      + '<div class="live-link" id="joinUrl">'+escapeHtml(url)+'</div>'
+      + '<div class="live-actions">'
+      + '<button class="live-btn primary" onclick="copyJoinLink(this)">Copy join link</button>'
+      + '<button class="live-btn ghost" onclick="endLiveSession()">End session</button>'
+      + '</div>'
+      + '<div class="live-warn">Students scan the QR (or open the link), enter the class password, then their name. Their Warm-Up, Lens Lab, and Method Match answers appear below as they play. Keep this tab on the projector.</div>'
+      + '</div></div></div>';
+    html += '<div class="board-wrap"><div class="board-head"><h3>Response Board</h3><span class="board-count" id="boardCount">0 students</span></div>'
+      + '<table class="board"><thead><tr><th>Name</th><th>Warm-Up</th><th>Lens Lab</th><th>Method Match</th><th>Score</th></tr></thead>'
+      + '<tbody id="liveBoard"></tbody></table></div>';
+  }
+  folderEl.innerHTML = html;
+  if(live.code){
+    drawQr(baseUrl() + "#join-" + live.code);
+    updateBoard();
+  }
+}
+function copyJoinLink(btn){
+  copyText(baseUrl() + "#join-" + live.code);
+  btn.textContent = "Copied";
+  setTimeout(function(){ btn.textContent = "Copy join link"; }, 2000);
+}
+function drawQr(url){
+  var box = document.getElementById("qrBox");
+  if(!box) return;
+  box.innerHTML = "";
+  if(typeof QRCode !== "undefined"){
+    try{
+      new QRCode(box, {text:url, width:180, height:180, colorDark:"#131313", colorLight:"#FFFFFF", correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined});
+      return;
+    }catch(e){}
+  }
+  var img = document.createElement("img");
+  img.alt = "QR code to join";
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(url);
+  box.appendChild(img);
+}
+
+parseMode();
+document.getElementById("pw").focus();
+</script>
+</body>
+</html>
